@@ -1,15 +1,29 @@
 import math
-from flask import Flask, render_template
+import pygame
 
-app = Flask(__name__)
+pygame.init()
+screen = pygame.display.set_mode((1280, 720))
+clock = pygame.time.Clock()
 
-@app.route("/")
-def inicio():
-    return "Tela Inicial"
+class Personagem:
+    def __init__(self):
+        self.imagem = pygame.image.load("images.png").convert_alpha()
+        self.rect = self.imagem.get_rect(
+            center=(screen.get_width() / 2, screen.get_height() / 2)
+        )
 
-@app.route("/nova-janela")
-def nova_janela():
-    return "<h1>Esta é a nova janela do programa</h1>"
+    def desenhar(self, tela):
+        tela.blit(self.imagem, self.rect)
 
-if __name__ == "__main__":
-    app.run(debug=True)
+jogador = Personagem()
+
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+    screen.fill((30, 30, 30))   
+    jogador.desenhar(screen)     
+    pygame.display.flip()        
+    clock.tick(60)
