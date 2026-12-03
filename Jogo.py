@@ -10,8 +10,6 @@ def inicio():
 @app.route("/nova-janela")
 def nova_janela():
     return "<h1>Esta é a nova janela do programa</h1>"
-    # Para usar um arquivo HTML, substitua a linha acima por:
-    # return render_template("nova_janela.html")
 
 if __name__ == "__main__":
     app.run(debug=True)
